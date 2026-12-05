@@ -335,3 +335,30 @@ html.dark-theme .product-category-badge {
     color: #F9FAFB !important;
     border: 1px solid #2A303C;
 }
+
+.partners-track {
+    animation: partners-scroll 25s linear infinite;
+    will-change: transform;
+}
+
+/* Siçanı üzərinə gətirəndə animasiya dayansın */
+.partners-marquee:hover .partners-track {
+    animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* İstifadəçi azaldılmış hərəkət seçibsə, statik qalsın */
+@media (prefers-reduced-motion: reduce) {
+    .partners-track {
+        animation: none;
+    }
+}

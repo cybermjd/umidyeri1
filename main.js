@@ -1355,31 +1355,45 @@ function renderHomeView() {
 
           <!-- TƏRƏFDAŞLARIMIZ STRIP -->
           <section class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-lg sm:text-xl font-extrabold text-brand-ink">${t('nav_partners')}</h2>
-              <button type="button" onclick="navigateTo('partners')" class="text-xs font-bold text-brand-red hover:underline">${t('all_partners')}</button>
-            </div>
-            <marquee behavior="scroll" direction="left" scrollamount="8" class="rounded-3xl bg-brand-surface border border-brand-border p-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              ${[
-            { code: 'HƏF', name: 'Heydər Əliyev Fondu' },
-            { code: 'SXA', name: 'Sosial Xidmətlər Agentliyi' },
-            { code: 'AQUPDK', name: 'AQUPDK' },
-            { code: 'UNICEF', name: 'UNICEF' },
-            { code: 'AZERCELL', name: 'Azercell Telekom MMC' },
-            { code: 'ABB', name: 'ABB Bank' },
-            { code: 'KAPİTAL', name: 'Kapital Bank' },
-            { code: 'BPM - QHT', name: 'Bakı Psixologiya Mərkəzi' }
-        ].map((p) => `
-                <button type="button" onclick="navigateTo('partners')" class="p-3.5 rounded-2xl border border-brand-border bg-white hover:border-brand-red text-center transition-all">
-                  <div class="text-xs font-extrabold text-brand-ink tracking-tight">${p.code}</div>
-                  <div class="text-[10px] text-brand-muted line-clamp-1 mt-1">${p.name}</div>
-                </button>
-              `).join('')}
-            </div>
-            </marquee>
-            
-          </section>
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg sm:text-xl font-extrabold text-brand-ink">${t('nav_partners')}</h2>
+    <button type="button" onclick="navigateTo('partners')" class="text-xs font-bold text-brand-red hover:underline">${t('all_partners')}</button>
+  </div>
+
+  ${(() => {
+            const partners = [
+                { code: 'HƏF', name: 'Heydər Əliyev Fondu' },
+                { code: 'SXA', name: 'Sosial Xidmətlər Agentliyi' },
+                { code: 'AQUPDK', name: 'AQUPDK' },
+                { code: 'UNICEF', name: 'UNICEF' },
+                { code: 'AZERCELL', name: 'Azercell Telekom MMC' },
+                { code: 'ABB', name: 'ABB Bank' },
+                { code: 'KAPİTAL', name: 'Kapital Bank' },
+                { code: 'BPM - QHT', name: 'Bakı Psixologiya Mərkəzi' }
+            ];
+
+            const renderCards = (isDuplicate = false) => partners.map((p) => `
+      <button
+        type="button"
+        ${isDuplicate ? 'aria-hidden="true" tabindex="-1"' : ''}
+        onclick="navigateTo('partners')"
+        class="partners-card shrink-0 w-36 sm:w-44 p-3.5 rounded-2xl border border-brand-border bg-white hover:border-brand-red text-center transition-all"
+      >
+        <div class="text-xs font-extrabold text-brand-ink tracking-tight">${p.code}</div>
+        <div class="text-[10px] text-brand-muted line-clamp-1 mt-1">${p.name}</div>
+      </button>
+    `).join('');
+
+            return `
+      <div class="partners-marquee overflow-hidden w-full">
+        <div class="partners-track flex gap-3 w-max">
+          <div class="flex gap-3 shrink-0">${renderCards(false)}</div>
+          <div class="flex gap-3 shrink-0">${renderCards(true)}</div>
+        </div>
+      </div>
+    `;
+        })()}
+</section>
         </div>
       `;
 }
@@ -1431,7 +1445,7 @@ function renderAboutView() {
           </section>
           <section class="rounded-3xl bg-[#FFF8F8] border border-brand-red/20 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-5 rounded-2xl overflow-hidden h-64">
-              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Heydər Əliyev Fondu ziyarət" class="w-full h-full object-cover" />
+              <img src="image copy 2.png" alt="Heydər Əliyev Fondu ziyarət" class="w-full h-full object-cover" />
             </div>
             <div class="lg:col-span-7 space-y-3">
               <span class="px-3 py-1 rounded-full bg-brand-red text-white text-xs font-bold">${t('about_visit_badge')}</span>
